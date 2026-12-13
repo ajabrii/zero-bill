@@ -1,0 +1,10 @@
+{
+  "name": "zero-bill",
+  "version": "1.0.0",
+  "description": "Host almost any small app for free: Vercel runs it, an encrypted Telegram channel stores its data.",
+  "author": { "name": "ajabrii" },
+  "homepage": "https://github.com/ajabrii/zero-bill",
+  "repository": "https://github.com/ajabrii/zero-bill",
+  "license": "MIT",
+  "keywords": ["hosting", "vercel", "telegram", "free", "deploy", "bot"]
+}

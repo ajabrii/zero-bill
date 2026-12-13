@@ -1,0 +1,8 @@
+{
+  "name": "zero-bill",
+  "owner": { "name": "ajabrii" },
+  "description": "Host apps for free with Vercel and Telegram.",
+  "plugins": [
+    { "name": "zero-bill", "source": "./", "description": "Host apps for free with Vercel and Telegram." }
+  ]
+}

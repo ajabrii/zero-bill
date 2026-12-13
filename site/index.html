@@ -3,150 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>zero-bill: put your app online for $0</title>
-<meta name="description" content="An open-source agent skill that hosts your app on Vercel's free plan and keeps its data, encrypted, in a private Telegram channel.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232340c8'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>0</text></svg>">
+<title>zero-bill: host it, pay nothing</title>
+<meta name="description" content="A free, open-source agent skill. Your app runs on Vercel, its data lives encrypted in a Telegram channel. Total: $0.00.">
+<meta property="og:title" content="zero-bill: host it, pay nothing">
+<meta property="og:description" content="Your app on Vercel, your data in a Telegram channel. Total: $0.00.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%235b9dff'/><text x='16' y='24' font-size='23' text-anchor='middle' font-family='sans-serif' font-weight='900'>0</text></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#2340c8;--paper:#fff;--ink:#101a3f;--soft:#4d5678;--pin:#ffc233;--line:#d9ddec;--code:#f1f3fa}
-*{box-sizing:border-box;margin:0}
+:root{--hot:#5b9dff;--ink:#140b08;--paper:#fffdf6;--lime:#d8ff3e;--sky:#b9d9ff}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
-h3{font-size:1.2rem;letter-spacing:-.01em}
+body{font:500 18px/1.5 Archivo,system-ui,sans-serif;background:var(--hot);color:var(--ink);overflow-x:hidden}
+h1,h2,.big{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.025em;line-height:.9}
+h2{font-size:clamp(2.3rem,7vw,5.6rem)}
 a{color:inherit}
-.wrap{max-width:1080px;margin:auto;padding:0 24px}
-:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
-header{background:var(--ground);color:#fff;padding:22px 0 80px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}
-nav strong{font:800 1.25rem 'Bricolage Grotesque',sans-serif}
-nav a{text-underline-offset:4px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
-.hero>*{min-width:0}
-h1{font-size:clamp(2.7rem,6.4vw,4.8rem);font-weight:800}
-.lead{font-size:1.15rem;margin:22px 0 28px;max-width:34rem;color:#e4e8ff}
-.install{background:var(--paper);color:var(--ink);border-radius:14px;padding:8px}
-.tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs button{font:600 .88rem 'IBM Plex Sans',sans-serif;border:0;background:none;color:var(--soft);padding:8px 12px;border-radius:8px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--code);color:var(--ink)}
-.cmd{display:flex;gap:10px;align-items:flex-start;background:var(--code);border-radius:9px;padding:14px;margin-top:6px}
-pre{font:400 .84rem/1.7 'IBM Plex Mono',monospace;overflow-x:auto;flex:1;min-width:0}
-.copy{font:600 .85rem 'IBM Plex Sans',sans-serif;background:var(--ink);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
-.then{margin-top:14px;color:#e4e8ff}
-.channel{background:#e9ecf8;color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px -20px #0008}
-.bar{background:var(--paper);padding:14px 18px;border-bottom:1px solid var(--line)}
-.bar b{display:block}
-.bar small{color:var(--soft)}
-.pinned{display:flex;gap:10px;align-items:center;background:var(--paper);padding:9px 18px;border-bottom:1px solid var(--line);font-size:.9rem}
-.pinned i{width:4px;align-self:stretch;background:var(--pin);border-radius:2px}
-#feed{height:290px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:14px 18px}
-.msg{background:var(--paper);border-radius:14px 14px 14px 4px;padding:9px 14px;align-self:flex-start;max-width:88%;font:500 .86rem 'IBM Plex Mono',monospace;flex:none}
-.msg small{display:block;font-weight:400;color:var(--soft);word-break:break-all}
-.msg.new{animation:in .35s ease-out}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}
-form{display:flex;gap:8px;padding:12px;background:var(--paper)}
-input{flex:1;min-width:0;font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
-form button{font:600 1rem 'IBM Plex Sans',sans-serif;background:var(--ground);color:#fff;border:0;border-radius:9px;padding:0 20px;cursor:pointer}
-.caption{font-size:.9rem;color:#cdd4ff;margin-top:12px}
-section{padding:80px 0 0}
-.sub{color:var(--soft);max-width:36rem;margin-bottom:32px}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.fit div{border-radius:14px;padding:24px}
-.yes{background:#e8f6ec}.no{background:#fdeee9}
-ul{padding-left:1.1rem;margin-top:12px}li{margin:6px 0}
-ol{list-style:none;padding:0;counter-reset:s;max-width:46rem}
-ol li{counter-increment:s;position:relative;padding:0 0 28px 56px;margin:0}
-ol li::before{content:counter(s);position:absolute;left:0;top:-4px;width:36px;height:36px;border-radius:50%;background:var(--ground);color:#fff;display:grid;place-items:center;font:800 1rem 'Bricolage Grotesque',sans-serif}
-ol li:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;bottom:8px;width:2px;background:var(--line)}
-code{font:500 .88em 'IBM Plex Mono',monospace;background:var(--code);padding:1px 6px;border-radius:5px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;max-width:46rem}
-th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
-footer{margin-top:88px;background:var(--code);padding:36px 0;color:var(--soft);font-size:.95rem}
-@media(max-width:860px){.hero,.fit{grid-template-columns:minmax(0,1fr)}nav{margin-bottom:40px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.msg.new{animation:none}}
+:focus-visible{outline:4px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+pre,.receipt,.term{font-family:'Space Mono',ui-monospace,monospace}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav b{font-weight:900;font-stretch:125%;font-size:1.3rem}
+.btn{display:inline-block;font:800 1rem Archivo,sans-serif;background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:12px 22px;border-radius:99px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--lime);color:var(--ink)}
+
+.hero{overflow:clip;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;padding:30px 0 70px;align-items:start}
+h1{font-size:clamp(3rem,8vw,6.8rem);padding-top:40px}
+h1 span{display:block}
+.hero>div:first-child>p{font-size:1.3rem;font-weight:600;max-width:30rem;margin:30px 0}
+
+/* the printer */
+.printer{position:relative;max-width:390px;width:100%;margin:0 auto}
+.slot{height:30px;background:var(--ink);border-radius:15px;position:relative;z-index:2}
+.roll{overflow:hidden;margin:-15px 18px 0}
+.receipt{background:var(--paper);padding:38px 24px 44px;font-size:.82rem;line-height:2.1;animation:print 2.4s steps(24) .2s both;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) bottom/20px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) bottom/20px 10px repeat-x}
+@keyframes print{from{transform:translateY(-100%)}}
+.receipt dl div{display:flex;gap:8px}
+.receipt dt{flex:1;overflow:hidden;white-space:nowrap}
+.receipt dt::after{content:" ........................................";opacity:.35}
+.receipt hr{border:0;border-top:2px dashed var(--ink);margin:12px 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:1.1rem}
+.total strong{font-size:2.6rem;letter-spacing:-.05em}
+.center{text-align:center}
+.thanks{margin-top:118px}
+.stamp{position:absolute;left:50%;bottom:92px;translate:-50% 0;rotate:-11deg;border:6px solid var(--hot);color:var(--hot);font:900 1.7rem Archivo,sans-serif;font-stretch:125%;padding:2px 14px;white-space:nowrap;animation:stamp .25s cubic-bezier(.2,2,.4,1) 2.8s both;z-index:3}
+@keyframes stamp{from{opacity:0;scale:2.6}}
+
+/* install */
+.install{background:var(--ink);color:var(--paper);padding:34px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:700 .95rem Archivo,sans-serif;background:none;color:var(--paper);border:2px solid #fff5;border-radius:99px;padding:7px 18px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.cmd{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+pre{font-size:clamp(.82rem,2.2vw,1.35rem);line-height:1.8;overflow-x:auto;max-width:100%;color:var(--lime)}
+.install .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.install p{margin-top:16px;opacity:.85}
+
+section{padding:110px 0}
+.lede{font-size:1.25rem;max-width:36rem;margin:22px 0 46px;font-weight:600}
+
+/* journey demo */
+.journey{background:var(--sky)}
+form{display:flex;gap:10px;max-width:640px;margin-bottom:40px}
+form .btn{white-space:nowrap}
+input{flex:1;min-width:0;font:600 1.2rem Archivo,sans-serif;padding:16px 24px;border:3px solid var(--ink);border-radius:99px;background:var(--paper);color:var(--ink)}
+.stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.station{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:22px;min-height:250px;box-shadow:8px 8px 0 var(--ink);transition:translate .2s,box-shadow .2s,background .2s}
+.station.on{background:var(--lime);translate:4px 4px;box-shadow:4px 4px 0 var(--ink)}
+.station h3{font-size:1.35rem;font-weight:900;font-stretch:115%;line-height:1.1}
+.station>p{font-size:.95rem;margin:6px 0 18px}
+.out{font:400 .9rem/1.7 'Space Mono',monospace;overflow-wrap:anywhere}
+.file{background:var(--ink);color:var(--paper);border-radius:14px 14px 14px 3px;padding:9px 13px;margin-top:8px}
+.file b{display:block;color:var(--lime)}
+.note{margin-top:28px;font-size:.95rem}
+
+/* terminal */
+.session{background:var(--paper)}
+.term{background:var(--ink);color:#f3e9e4;border-radius:22px;padding:clamp(20px,4vw,44px);font-size:clamp(.8rem,1.6vw,1rem);line-height:1.9;box-shadow:14px 14px 0 var(--hot)}
+.term p{white-space:pre-wrap;overflow-wrap:anywhere}
+.term .you{color:var(--lime);font-weight:700}
+.term .dim{opacity:.6}
+.term .gap{margin-top:18px}
+.js .term p{visibility:hidden}
+.js .term.play p{animation:show .01s forwards;animation-delay:calc(var(--i) * .42s)}
+@keyframes show{to{visibility:visible}}
+
+/* fit */
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fit>div{padding:80px clamp(24px,5vw,80px)}
+.fit .yes{background:var(--lime)}
+.fit .no{background:var(--ink);color:var(--paper)}
+.fit ul{list-style:none;margin-top:36px}
+.fit li{font-size:clamp(1.15rem,2.1vw,1.6rem);font-weight:700;line-height:1.25;padding:16px 0;border-top:3px solid currentColor}
+
+.end{text-align:center;padding:110px 24px 40px}
+.end .big{font-size:clamp(4.6rem,22vw,19rem);letter-spacing:-.05em}
+.end h2{font-size:clamp(1.6rem,4vw,3rem);margin:20px 0 34px}
+.end small{display:block;margin:80px auto 0;font-size:.9rem;max-width:46rem}
+
+@media(max-width:860px){
+  .hero,.stations,.fit{grid-template-columns:minmax(0,1fr)}
+  h1{padding-top:0}
+  .station{min-height:0}
+  section{padding:70px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .receipt,.stamp{animation:none}
+  .js .term p{visibility:visible;animation:none!important}
+  .station{transition:none}
+}
 </style>
 </head>
 <body>
-<header>
 <div class="wrap">
-<nav><strong>zero-bill</strong><a href="https://github.com/ajabrii/zero-bill">Source on GitHub</a></nav>
+<nav><b>zero-bill</b><a class="btn" href="https://github.com/ajabrii/zero-bill">GitHub</a></nav>
 <div class="hero">
-<div>
-<h1>Your app, online, for $0 a month.</h1>
-<p class="lead">A free, open-source skill for your coding agent. It puts your project on Vercel's free plan and keeps the data, encrypted, in a private Telegram channel. No server, no database bill, no card.</p>
-<div class="install">
-<div class="tabs" role="tablist" aria-label="Install method">
-<button role="tab" aria-selected="true" data-cmd="/plugin marketplace add ajabrii/zero-bill&#10;/plugin install zero-bill@zero-bill">Claude Code</button>
-<button role="tab" aria-selected="false" data-cmd="npx skills add ajabrii/zero-bill">Other agents</button>
-<button role="tab" aria-selected="false" data-cmd="git clone https://github.com/ajabrii/zero-bill&#10;mkdir -p ~/.claude/skills&#10;cp -r zero-bill/skills/zero-bill ~/.claude/skills/">By hand</button>
+  <div>
+    <h1><span>Host it.</span><span>Pay</span><span>nothing.</span></h1>
+    <p>Your side project is stuck on localhost. Give your coding agent this skill and it goes online, with storage and alerts, without a card.</p>
+    <a class="btn" href="#install">Get the skill</a>
+  </div>
+  <div class="printer">
+    <div class="slot"></div>
+    <div class="roll">
+      <div class="receipt">
+        <p class="center"><b>ZERO-BILL MART</b><br>your app, monthly</p>
+        <hr>
+        <dl>
+          <div><dt>Server (Vercel)</dt><dd>$0.00</dd></div>
+          <div><dt>Data (Telegram)</dt><dd>$0.00</dd></div>
+          <div><dt>HTTPS + URL</dt><dd>$0.00</dd></div>
+          <div><dt>Login page</dt><dd>$0.00</dd></div>
+          <div><dt>Cron jobs</dt><dd>$0.00</dd></div>
+          <div><dt>Phone alerts</dt><dd>$0.00</dd></div>
+          <div><dt>Credit card</dt><dd>none</dd></div>
+        </dl>
+        <hr>
+        <div class="total"><span>TOTAL</span><strong>$0.00</strong></div>
+        <p class="center thanks">thank you, deploy again</p>
+      </div>
+    </div>
+    <div class="stamp">NOTHING DUE</div>
+  </div>
 </div>
-<div class="cmd"><pre id="cmd">/plugin marketplace add ajabrii/zero-bill
-/plugin install zero-bill@zero-bill</pre><button class="copy" type="button">Copy</button></div>
 </div>
-<p class="then">Then open your project and say: <strong>“Host this app for free with zero-bill.”</strong></p>
-</div>
-<div>
-<div class="channel">
-<div class="bar"><b>my-app storage</b><small>private channel, 1 admin: your bot</small></div>
-<div class="pinned"><i></i><span>Pinned: <b id="pin">index.sealed #2</b></span></div>
-<div id="feed" aria-live="polite">
-<div class="msg">blob.sealed<small>5a 42 56 31 9f 0c e2 71 a8 44 …</small></div>
-<div class="msg">index.sealed #2<small>5a 42 56 31 3b d9 07 6e 1f c5 …</small></div>
-</div>
-<form><input id="note" aria-label="Something to save" placeholder="buy milk" maxlength="60" autocomplete="off"><button>Save</button></form>
-</div>
-<p class="caption">Try it. This is how a save works: your text is encrypted, uploaded as a file, and the newest index gets pinned. (A demo in your browser, nothing is sent.)</p>
+
+<div class="install" id="install">
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Install method">
+    <button role="tab" aria-selected="true" data-cmd="/plugin marketplace add ajabrii/zero-bill&#10;/plugin install zero-bill@zero-bill">Claude Code</button>
+    <button role="tab" aria-selected="false" data-cmd="npx skills add ajabrii/zero-bill">Other agents</button>
+    <button role="tab" aria-selected="false" data-cmd="git clone https://github.com/ajabrii/zero-bill&#10;mkdir -p ~/.claude/skills&#10;cp -r zero-bill/skills/zero-bill ~/.claude/skills/">By hand</button>
+  </div>
+  <div class="cmd"><pre id="cmd">/plugin marketplace add ajabrii/zero-bill
+/plugin install zero-bill@zero-bill</pre><button class="btn" id="copy" type="button">Copy</button></div>
+  <p>Then open your project and say “host this app for free with zero-bill”.</p>
 </div>
 </div>
+
+<section class="journey">
+<div class="wrap">
+  <h2>Your database<br>is a chat</h2>
+  <p class="lede">A private channel only you and your bot can see. Type something and watch where it goes.</p>
+  <form><input id="note" aria-label="Something to save" placeholder="buy milk" maxlength="50" autocomplete="off"><button class="btn">Save it</button></form>
+  <div class="stations" aria-live="polite">
+    <div class="station"><h3>Your app, on Vercel</h3><p>Gets the request.</p><div class="out" id="a">todos.push("buy milk")</div></div>
+    <div class="station"><h3>Locked before it leaves</h3><p>AES-256, with a key only you hold.</p><div class="out" id="b">5a 42 56 31 9f 0c e2 71 a8 44 1d 6b …</div></div>
+    <div class="station"><h3>Your Telegram channel</h3><p>Stores the file and pins the index.</p><div class="out" id="c"><div class="file"><b>blob.sealed</b>your data</div><div class="file"><b>index.sealed, pinned</b>where to find it</div></div></div>
+  </div>
+  <p class="note">This demo runs in your browser. Nothing is sent anywhere.</p>
 </div>
-</header>
-<main class="wrap">
-<section>
-<h2>Will it fit your app?</h2>
-<p class="sub">The skill checks this before changing any code, and tells you when the answer is no.</p>
+</section>
+
+<section class="session">
+<div class="wrap">
+  <h2>You ask once</h2>
+  <p class="lede">An illustrated session. Your part is small: make a Telegram bot and channel, and run the setup command yourself.</p>
+  <div class="term" id="term">
+<p style="--i:0" class="you">&gt; host this app for free with zero-bill</p>
+<p style="--i:2" class="gap">Reading the project: Express API, todos in todos.json.</p>
+<p style="--i:3">It fits. Vercel can't keep files, so todos move to the vault.</p>
+<p style="--i:5" class="gap dim">  editing server.js, adding a login</p>
+<p style="--i:7" class="gap">Your turn. Run this in your own terminal, so I never see the token:</p>
+<p style="--i:8">  python3 zerobill.py init todo-app</p>
+<p style="--i:11" class="gap dim">  bot: @my_todo_bot
+  found the storage channel
+  found your chat for alerts</p>
+<p style="--i:13" class="gap dim">  vercel deploy --prod</p>
+<p style="--i:15" class="gap you">Live at https://your-todo-app.vercel.app</p>
+<p style="--i:16">Save STORE_KEY in your password manager before anything else.</p>
+  </div>
+</div>
+</section>
+
 <div class="fit">
-<div class="yes"><h3>Good fit</h3><ul><li>Personal tools, trackers, dashboards</li><li>Apps for you and a few friends</li><li>Telegram bots (moved to webhooks)</li><li>Portfolios, landing pages, static sites</li><li>Small APIs in Next.js, Node, Python or Go</li></ul></div>
-<div class="no"><h3>Use something else</h3><ul><li>Anything that makes money (Vercel's free plan forbids it)</li><li>Public sign-ups or lots of users writing data</li><li>More than about 10 saves a minute</li><li>Always-running servers, GPUs, Docker</li><li>Payments, inventory, anything that must never lose a write</li></ul></div>
+  <div class="yes"><h2>Ship it</h2><ul>
+    <li>Trackers, dashboards, personal tools</li>
+    <li>Apps for you and your friends</li>
+    <li>Telegram bots</li>
+    <li>Portfolios and static sites</li>
+    <li>Small Next.js, Node, Python or Go APIs</li>
+  </ul></div>
+  <div class="no"><h2>Don't</h2><ul>
+    <li>Anything that earns money (Vercel's free plan bans it)</li>
+    <li>Public sign-ups and crowds of users</li>
+    <li>More than about 10 saves a minute, or files over 19 MB</li>
+    <li>Payments, or data you can't afford to lose</li>
+    <li>Docker, GPUs, always-on servers</li>
+  </ul></div>
 </div>
-</section>
-<section>
-<h2>What happens when you ask</h2>
-<p class="sub">About ten minutes, most of it the agent's.</p>
-<ol>
-<li><h3>The agent reads your project</h3>It says what fits, what has to change, and what will not work.</li>
-<li><h3>It adapts the code</h3>Only what your app needs: storage, a login, scheduled jobs, a bot.</li>
-<li><h3>You connect Telegram</h3>Create a bot with <code>@BotFather</code> and a private channel, then run one command in your own terminal. Your token never goes into the chat.</li>
-<li><h3>It deploys and checks</h3>You get a live URL. Sign in to Vercel once, with a free account.</li>
-</ol>
-</section>
-<section>
-<h2>Know the limits</h2>
-<p class="sub">Free has edges. Better to meet them here than after your data is in.</p>
-<div class="scroll"><table>
-<tr><th scope="row">One file</th><td>19 MB stored, 4.5 MB per web request</td></tr>
-<tr><th scope="row">Writing</th><td>About 10 saves a minute</td></tr>
-<tr><th scope="row">Scheduled jobs</th><td>Once a day on Vercel; more often with GitHub Actions</td></tr>
-<tr><th scope="row">Durability</th><td>Telegram promises nothing. Export a backup now and then.</td></tr>
-<tr><th scope="row">Your key</th><td>Lose <code>STORE_KEY</code> and the data is gone. Save it in a password manager.</td></tr>
-</table></div>
-</section>
-</main>
-<footer><div class="wrap">MIT licensed. Not affiliated with Vercel or Telegram; follow their terms. <a href="https://github.com/ajabrii/zero-bill">Read the code or send a fix</a>.</div></footer>
+
+<div class="end">
+  <div class="big">$0.00</div>
+  <h2>Due today</h2>
+  <a class="btn" href="https://github.com/ajabrii/zero-bill">Get it on GitHub</a>
+  <small>MIT licensed. Free plans and their limits can change. Not affiliated with Vercel or Telegram, so follow their terms and keep a backup.</small>
+</div>
+
 <script>
-const $=s=>document.querySelector(s),tabs=[...document.querySelectorAll('[role=tab]')];
-tabs.forEach(t=>t.onclick=()=>{tabs.forEach(o=>o.setAttribute('aria-selected',o===t));$('#cmd').textContent=t.dataset.cmd;$('.copy').textContent='Copy'});
-$('.copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#cmd').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select and copy'}};
-let n=2;
-const key=crypto.subtle?.generateKey({name:'AES-GCM',length:256},false,['encrypt']);
-function add(name,detail){const d=document.createElement('div');d.className='msg new';d.textContent=name;const s=document.createElement('small');s.textContent=detail;d.append(s);$('#feed').append(d);while($('#feed').children.length>8)$('#feed').firstChild.remove()}
-const hex=b=>[...new Uint8Array(b)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join(' ')+' …';
-const seal=async text=>hex(await crypto.subtle.encrypt({name:'AES-GCM',iv:crypto.getRandomValues(new Uint8Array(12))},await key,new TextEncoder().encode(text)));
-$('form').onsubmit=async e=>{e.preventDefault();const text=$('#note').value.trim()||'buy milk';$('#note').value='';
-const blob=await seal(text),index=await seal('index'+n);n++;
-add('blob.sealed',blob);add('index.sealed #'+n,index);$('#pin').textContent='index.sealed #'+n};
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const tabs=all('[role=tab]');
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(o=>o.setAttribute('aria-selected',o===t));$('#cmd').textContent=t.dataset.cmd;$('#copy').textContent='Copy'});
+$('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#cmd').textContent);b.textContent='Copied'}catch{b.textContent='Select and copy'}};
+
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$('#term').classList.add('play');o.disconnect()}},{threshold:.25}).observe($('#term'));
+
+const stations=all('.station'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let key,run=0;
+async function seal(text){
+  key??=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt']);
+  const out=await crypto.subtle.encrypt({name:'AES-GCM',iv:crypto.getRandomValues(new Uint8Array(12))},key,new TextEncoder().encode(text));
+  return [...new Uint8Array(out)].slice(0,24).map(x=>x.toString(16).padStart(2,'0')).join(' ')+' …';
+}
+const file=(name,detail)=>{const d=document.createElement('div'),b=document.createElement('b');d.className='file';b.textContent=name;d.append(b,detail);return d};
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const me=++run,text=$('#note').value.trim()||'buy milk';
+  const sealed=await seal(text);
+  const steps=[
+    ()=>$('#a').textContent=`todos.push(${JSON.stringify(text)})`,
+    ()=>$('#b').textContent=sealed,
+    ()=>$('#c').replaceChildren(file('blob.sealed',sealed.slice(0,26)+' …'),file('index.sealed, pinned','save #'+me))];
+  for(let i=0;i<3;i++){
+    if(me!==run)return;
+    stations.forEach((s,j)=>s.classList.toggle('on',i===j));steps[i]();
+    await wait(650);
+  }
+  if(me===run)stations.forEach(s=>s.classList.remove('on'));
+};
 </script>
 </body>
 </html>

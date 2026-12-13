@@ -1,10 +1,18 @@
-# zero-bill
+<div align="center">
+
+<img src="art/banner.gif" width="900" alt="zero-bill: ship your app, pay nothing">
+
+**[Website](https://zero-bill-iota.vercel.app)** · **[Install](#install)** · **[Limits](skills/zero-bill/references/limits.md)**
+
+</div>
 
 Host almost any small app for **$0 a month**. Vercel's free plan runs it, a private Telegram
 channel stores its data (encrypted), and a Telegram bot sends you alerts.
 
 It is an agent skill: your coding agent reads your project, tells you whether it fits,
 adapts it, and deploys it.
+
+<img src="art/flow.gif" width="900" alt="A save travels from your app on Vercel, gets encrypted, and lands in a Telegram chat">
 
 ## Install
 
@@ -54,4 +62,7 @@ python3 -m unittest discover -s tests
 
 The tests run against a fake Telegram server, with no account needed.
 
-MIT licence.
+<div align="center"><img src="art/deployed.gif" width="900" alt="Deployed: free"></div>
+
+MIT licence. The animations are made with [pixelfx](https://github.com/patch-gg/pixelfx) (MIT,
+© Patch and Hugo Duprez); `art/make.mjs` renders them.
